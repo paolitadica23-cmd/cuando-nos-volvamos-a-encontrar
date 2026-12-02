@@ -33,6 +33,21 @@
   .paso.final .c{font-size:3rem;color:var(--oro);animation:latido 1.6s infinite}
   .paso small{display:block;font-family:'Caveat',cursive;font-size:1.15rem}
   .raya{flex:0 0 22px;border-top:2px dotted var(--rosa)}
+  .versiculo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--vino);max-width:640px;margin:22px auto 0;line-height:1.5}
+  .versiculo cite{display:block;font-style:normal;font-size:1rem;color:var(--oro);margin-top:4px;letter-spacing:1px}
+  .vsem{background:linear-gradient(90deg,rgba(201,162,39,.12),transparent);border-left:3px solid var(--oro);padding:8px 14px;margin:-10px 0 22px;font-style:italic;color:var(--vino);max-width:650px;border-radius:0 10px 10px 0}
+  .vsem::before{content:"🕊️ "}
+  .paso{cursor:pointer}.paso:hover .c{transform:scale(1.2)}
+  #msgPaso{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--vino);text-align:center;min-height:2.2em;margin:14px auto 0;max-width:700px;transition:opacity .4s}
+  .carta{background:#fffdf8;max-width:720px;margin:auto;padding:45px 50px;border-radius:6px;box-shadow:0 15px 40px rgba(122,46,58,.15);position:relative;background-image:repeating-linear-gradient(transparent 0 33px,rgba(232,161,168,.25) 33px 34px);line-height:34px}
+  .carta p{font-family:'Caveat',cursive;font-size:1.55rem;margin-bottom:12px}
+  .carta .firma{text-align:right;font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--vino)}
+  .carta::before{content:"💌";position:absolute;top:-28px;left:50%;margin-left:-25px;font-size:3rem}
+  .oracion{max-width:680px;margin:auto;text-align:center;font-size:1.35rem;font-style:italic;line-height:1.7;padding:35px;border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,236,170,.55),transparent 70%)}
+  .oracion .amen{display:block;font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--oro);margin-top:10px;font-style:normal}
+  .diario{text-align:center;margin:60px auto 0;max-width:640px}
+  .diario b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:2.2rem;color:var(--vino)}
+  .diario p{font-size:1.35rem;font-style:italic;margin-top:6px}
   h2{font-family:'Great Vibes',cursive;font-size:3rem;color:var(--vino);text-align:center;margin:60px 0 25px;font-weight:400}
 
   /* línea de tiempo */
@@ -73,14 +88,37 @@
 <main>
   <header>
     <div class="nombres" id="nombres"></div>
-    <p class="sub">Cada martes, un pedacito de nosotros… hasta que nos volvamos a encontrar</p>
+    <p class="versiculo">“Atalaye Jehová entre tú y yo, cuando nos apartemos el uno del otro.”<cite>GÉNESIS 31:49</cite></p>
+    <p class="sub" style="margin-top:18px">Cada martes, un pedacito de nosotros… hasta que nos volvamos a encontrar</p>
     <div class="contadores">
       <div class="caja"><b id="nEncuentros">0</b><small>martes juntos (a la distancia)</small></div>
       <div class="caja"><b id="nFotos">0</b><small>recuerdos guardados</small></div>
       <div class="caja"><div class="reloj" id="reloj">…</div><small id="relojTxt">para abrazarnos de verdad</small></div>
     </div>
     <div class="camino" id="camino"></div>
+    <div id="msgPaso">Toca un corazón 💛</div>
   </header>
+
+  <h2>Carta para ti</h2>
+  <div class="carta">
+    <p>Mi Ángel:</p>
+    <p>Antes de conocerte ya Dios te tenía escrito en mi historia. Por eso, aunque hoy nos separen los kilómetros, no tengo miedo: el mismo Dios que nos unió es el que cuida el camino que nos falta.</p>
+    <p>Cada martes, cuando te veo aparecer en mi pantalla, el corazón se me pone en su sitio. Tu sonrisa es mi descanso, tu voz es mi casa, y tus oraciones son el lugar donde me siento más amada.</p>
+    <p>Gracias por esperarme, por elegirme otra vez, por amarme con paciencia. Cada foto de este álbum es una semilla, y el 30 de diciembre, cuando por fin te abrace, vamos a ver florecer todo lo que sembramos de lejos.</p>
+    <p>Te amo hoy, te amo a la distancia, y te voy a amar cuando nos volvamos a encontrar… y todos los días después.</p>
+    <p class="firma" id="firma">Tuya, Angie</p>
+  </div>
+
+  <h2>Oración por los dos</h2>
+  <div class="oracion">
+    Señor, gracias por este amor que viene de Ti.<br>
+    Cuida a mi Ángel donde está, guarda sus pasos y su corazón.<br>
+    Que la distancia nos haga más pacientes, más fieles y más tuyos.<br>
+    Pon Tu paz en nuestras noches y Tu alegría en cada martes.<br>
+    Llévanos de la mano hasta el día en que nos volvamos a encontrar,<br>
+    y que todo lo que construyamos juntos tenga a Cristo como cimiento.
+    <span class="amen">Amén</span>
+  </div>
 
   <h2>Nuestros encuentros</h2>
   <section id="linea"></section>
@@ -89,6 +127,7 @@
   <section class="collage" id="collage"></section>
   <button class="btn" id="mezclar">Mezclar recuerdos ♥</button>
 
+  <div class="diario"><b>Un mensaje para hoy</b><p id="msgHoy"></p></div>
   <footer id="pie"></footer>
 </main>
 
@@ -108,13 +147,13 @@ const semanas = [...SEMANAS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const todas = []; // {src, fecha}
 
 $("nombres").innerHTML = `${CONFIG.ella} <span>♥</span> ${CONFIG.el}`;
-$("pie").textContent = `Hecho con amor por ${CONFIG.ella} para ${CONFIG.el} · desde el ${fmt(CONFIG.inicio)}`;
+$("pie").textContent = `Hecho con amor por ${CONFIG.ella} para ${CONFIG.elCompleto||CONFIG.el} · desde el ${fmt(CONFIG.inicio)}`;
 
 // Línea de tiempo
 semanas.forEach(s=>{
   const div = document.createElement("article");
   div.className="semana";
-  div.innerHTML = `<div class="fecha">${fmt(s.fecha)}</div><h3>${s.titulo}</h3><p class="nota">${s.nota||""}</p><div class="polas"></div>`;
+  div.innerHTML = `<div class="fecha">${fmt(s.fecha)}</div><h3>${s.titulo}</h3><p class="nota">${s.nota||""}</p>${s.versiculo?`<p class="vsem">${s.versiculo}</p>`:""}<div class="polas"></div>`;
   const cont = div.querySelector(".polas");
   s.fotos.forEach(src=>{
     const i = todas.push({src, fecha:s.fecha, titulo:s.titulo}) - 1;
@@ -137,6 +176,15 @@ semanas.forEach(s=>{
   }
   html.push(`<div class="paso final"><span class="c">💞</span><small>${fin.getDate()} dic · ¡juntos!</small></div>`);
   $("camino").innerHTML=html.join("");
+  const msgs=[
+    "1 dic · Hoy empezamos a contar los días con fe. Dios ya conoce el día del abrazo. 🕊️",
+    "8 dic · Una semana más cerca. Cada martes es un regalo que Dios nos envuelve con tu sonrisa.",
+    "15 dic · A mitad del camino: “Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.” — 1 Corintios 13:7",
+    "22 dic · Navidad se acerca, y el mejor regalo ya lo tengo: tú, puesto por Dios en mi vida. 🎄",
+    "29 dic · El último martes a la distancia… mañana ya no habrá pantalla entre nosotros. 🥹",
+    "30 dic · “Por la noche durará el lloro, y a la mañana vendrá la alegría.” — Salmo 30:5 ¡Por fin juntos! 💞"
+  ];
+  document.querySelectorAll(".paso").forEach((p,i)=>p.onclick=()=>{const m=$("msgPaso");m.style.opacity=0;setTimeout(()=>{m.textContent=msgs[i]||msgs.at(-1);m.style.opacity=1},250)});
 })();
 $("nEncuentros").textContent = semanas.length;
 $("nFotos").textContent = todas.length;
@@ -176,8 +224,24 @@ function reloj(){
 }
 reloj(); setInterval(reloj,1000);
 
+// Mensaje del día (cambia cada día)
+const diarios=[
+  "Dios no se equivocó cuando puso tu nombre al lado del mío.",
+  "La distancia es solo el tiempo que Dios usa para hacer más fuerte lo que es Suyo.",
+  "“Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.” — Cantares 8:7",
+  "Oro por ti cada noche, porque amarte también es ponerte en las manos de Dios.",
+  "Eres mi oración contestada y mi motivo para sonreír los martes.",
+  "Lo que Dios une, ni los kilómetros lo pueden separar.",
+  "Cada día que pasa no es uno menos juntos, es uno más cerca del abrazo.",
+  "Mi corazón tiene tu nombre, y mi fe tiene la certeza de que nos volveremos a encontrar.",
+  "Contigo aprendí que el amor verdadero se escribe con paciencia, fe y ternura.",
+  "Gracias a Dios por tus ojos, tu risa y la paz que me das."
+];
+const nDia=Math.floor(Date.now()/864e5);
+$("msgHoy").textContent=diarios[nDia%diarios.length];
+
 // Corazones flotando
-const sim=["♥","❤","💛","♡"];
+const sim=["♥","❤","💛","♡","🕊️","♥","✝"];
 setInterval(()=>{
   const c=document.createElement("span"); c.className="flota";
   c.textContent=sim[Math.floor(Math.random()*sim.length)];
