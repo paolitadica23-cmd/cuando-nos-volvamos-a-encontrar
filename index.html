@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuando nos volvamos a encontrar 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#e8a1a8;--vino:#7a2e3a;--crema:#fff8f1;--oro:#c9a227;--tinta:#3d2328}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cormorant Garamond',serif;background:radial-gradient(circle at 20% 0%,#fde6e6 0,transparent 50%),radial-gradient(circle at 90% 30%,#fff1d6 0,transparent 45%),var(--crema);color:var(--tinta);overflow-x:hidden;min-height:100vh}
+  #corazones{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .flota{position:absolute;bottom:-40px;animation:subir linear forwards;opacity:.7}
+  @keyframes subir{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:0 20px 80px}
+
+  header{text-align:center;padding:70px 10px 30px}
+  .nombres{font-family:'Great Vibes',cursive;font-size:clamp(3rem,9vw,5.5rem);color:var(--vino);line-height:1}
+  .nombres span{color:var(--rosa);display:inline-block;animation:latido 1.4s infinite}
+  @keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  .sub{font-style:italic;font-size:1.3rem;margin-top:10px;opacity:.8}
+
+  .contadores{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:30px 0 10px}
+  .caja{background:#fff;border-radius:18px;padding:18px 26px;box-shadow:0 8px 25px rgba(122,46,58,.12);text-align:center;min-width:200px}
+  .caja b{display:block;font-size:2.2rem;color:var(--vino)}
+  .caja small{font-size:1rem;opacity:.75}
+  .reloj{font-family:'Caveat',cursive;font-size:1.9rem;color:var(--vino)}
+
+  .camino{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:35px auto 0;max-width:820px}
+  .paso{text-align:center;width:92px}
+  .paso .c{font-size:2.3rem;color:#e6d3d3;transition:.4s}
+  .paso.lleno .c{color:var(--vino);text-shadow:0 0 12px rgba(232,161,168,.9)}
+  .paso.final .c{font-size:3rem;color:var(--oro);animation:latido 1.6s infinite}
+  .paso small{display:block;font-family:'Caveat',cursive;font-size:1.15rem}
+  .raya{flex:0 0 22px;border-top:2px dotted var(--rosa)}
+  h2{font-family:'Great Vibes',cursive;font-size:3rem;color:var(--vino);text-align:center;margin:60px 0 25px;font-weight:400}
+
+  /* línea de tiempo */
+  .semana{position:relative;margin:0 0 70px;padding-left:40px;border-left:2px dashed var(--rosa)}
+  .semana::before{content:"♥";position:absolute;left:-13px;top:-4px;color:var(--vino);background:var(--crema);font-size:1.4rem}
+  .fecha{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--rosa)}
+  .semana h3{font-size:2rem;color:var(--vino);font-weight:600}
+  .nota{font-style:italic;font-size:1.25rem;max-width:650px;margin:6px 0 22px;line-height:1.5}
+  .polas{display:flex;flex-wrap:wrap;gap:22px}
+  .pola{background:#fff;padding:10px 10px 38px;box-shadow:0 10px 25px rgba(0,0,0,.15);width:200px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;position:relative}
+  .pola:nth-child(odd){transform:rotate(-3deg)}.pola:nth-child(even){transform:rotate(2.5deg)}
+  .pola:hover{transform:rotate(0) scale(1.08);z-index:5;box-shadow:0 18px 40px rgba(122,46,58,.3)}
+  .pola img{width:100%;height:250px;object-fit:cover;display:block}
+  .pola::after{content:"♥";position:absolute;bottom:8px;right:12px;color:var(--rosa)}
+  .cinta{position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(232,161,168,.55);transform:rotate(-4deg)}
+
+  /* collage */
+  .collage{columns:4 180px;column-gap:10px}
+  .collage img{width:100%;margin-bottom:10px;border-radius:10px;display:block;break-inside:avoid;cursor:zoom-in;transition:filter .3s,transform .3s;filter:sepia(.15)}
+  .collage img:hover{filter:none;transform:scale(1.03)}
+  .btn{display:block;margin:25px auto 0;background:var(--vino);color:#fff;border:0;border-radius:30px;padding:12px 28px;font:inherit;font-size:1.15rem;cursor:pointer}
+  .btn:hover{background:#94394a}
+
+  /* visor */
+  #visor{position:fixed;inset:0;background:rgba(40,15,20,.92);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column}
+  #visor.on{display:flex}
+  #visor img{max-width:92vw;max-height:80vh;border:10px solid #fff;border-bottom-width:45px;box-shadow:0 0 60px rgba(232,161,168,.5)}
+  #visor p{color:#fff;font-family:'Caveat',cursive;font-size:1.6rem;margin-top:12px}
+  .flecha{position:fixed;top:50%;background:none;border:0;color:#fff;font-size:3rem;cursor:pointer;padding:20px}
+  #ant{left:5px}#sig{right:5px}#cerrar{position:fixed;top:10px;right:20px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+
+  footer{text-align:center;font-style:italic;opacity:.7;padding:30px}
+  @media(max-width:600px){.pola{width:44%}.pola img{height:180px}.semana{padding-left:22px}}
+</style>
+</head>
+<body>
+<div id="corazones"></div>
+<main>
+  <header>
+    <div class="nombres" id="nombres"></div>
+    <p class="sub">Cada martes, un pedacito de nosotros… hasta que nos volvamos a encontrar</p>
+    <div class="contadores">
+      <div class="caja"><b id="nEncuentros">0</b><small>martes juntos (a la distancia)</small></div>
+      <div class="caja"><b id="nFotos">0</b><small>recuerdos guardados</small></div>
+      <div class="caja"><div class="reloj" id="reloj">…</div><small id="relojTxt">para abrazarnos de verdad</small></div>
+    </div>
+    <div class="camino" id="camino"></div>
+  </header>
+
+  <h2>Nuestros encuentros</h2>
+  <section id="linea"></section>
+
+  <h2>Nuestro collage</h2>
+  <section class="collage" id="collage"></section>
+  <button class="btn" id="mezclar">Mezclar recuerdos ♥</button>
+
+  <footer id="pie"></footer>
+</main>
+
+<div id="visor">
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <button class="flecha" id="ant">‹</button>
+  <img id="visorImg" alt="">
+  <p id="visorTxt"></p>
+  <button class="flecha" id="sig">›</button>
+</div>
+
+<script src="semanas.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = f => new Date(f+"T12:00:00").toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const semanas = [...SEMANAS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const todas = []; // {src, fecha}
+
+$("nombres").innerHTML = `${CONFIG.ella} <span>♥</span> ${CONFIG.el}`;
+$("pie").textContent = `Hecho con amor por ${CONFIG.ella} para ${CONFIG.el} · desde el ${fmt(CONFIG.inicio)}`;
+
+// Línea de tiempo
+semanas.forEach(s=>{
+  const div = document.createElement("article");
+  div.className="semana";
+  div.innerHTML = `<div class="fecha">${fmt(s.fecha)}</div><h3>${s.titulo}</h3><p class="nota">${s.nota||""}</p><div class="polas"></div>`;
+  const cont = div.querySelector(".polas");
+  s.fotos.forEach(src=>{
+    const i = todas.push({src, fecha:s.fecha, titulo:s.titulo}) - 1;
+    const p = document.createElement("div");
+    p.className="pola";
+    p.innerHTML = `<div class="cinta"></div><img src="${src}" loading="lazy" alt="${s.titulo}">`;
+    p.onclick = () => abrir(i);
+    cont.appendChild(p);
+  });
+  $("linea").appendChild(div);
+});
+// Camino de martes hasta el reencuentro
+(function(){
+  const hechas=new Set(SEMANAS.map(s=>s.fecha)); const html=[];
+  const d=new Date(CONFIG.inicio+"T12:00:00"), fin=new Date(CONFIG.reencuentro+"T12:00:00");
+  while(d<fin){
+    const f=d.toISOString().slice(0,10);
+    html.push(`<div class="paso ${hechas.has(f)?'lleno':''}"><span class="c">♥</span><small>${d.getDate()} dic</small></div><div class="raya"></div>`);
+    d.setDate(d.getDate()+7);
+  }
+  html.push(`<div class="paso final"><span class="c">💞</span><small>${fin.getDate()} dic · ¡juntos!</small></div>`);
+  $("camino").innerHTML=html.join("");
+})();
+$("nEncuentros").textContent = semanas.length;
+$("nFotos").textContent = todas.length;
+
+// Collage automático
+function pintarCollage(lista){
+  $("collage").innerHTML="";
+  lista.forEach(o=>{
+    const img=new Image(); img.src=o.src; img.loading="lazy"; img.alt=o.titulo;
+    img.onclick=()=>abrir(todas.indexOf(o));
+    $("collage").appendChild(img);
+  });
+}
+pintarCollage(todas);
+$("mezclar").onclick=()=>pintarCollage([...todas].sort(()=>Math.random()-.5));
+
+// Visor
+let actual=0;
+function abrir(i){actual=(i+todas.length)%todas.length;const o=todas[actual];$("visorImg").src=o.src;$("visorTxt").textContent=`${o.titulo} · ${fmt(o.fecha)}`;$("visor").classList.add("on")}
+$("cerrar").onclick=()=>$("visor").classList.remove("on");
+$("ant").onclick=e=>{e.stopPropagation();abrir(actual-1)};
+$("sig").onclick=e=>{e.stopPropagation();abrir(actual+1)};
+$("visor").onclick=e=>{if(e.target.id==="visor")$("visor").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(!$("visor").classList.contains("on"))return;if(e.key==="Escape")$("cerrar").click();if(e.key==="ArrowLeft")abrir(actual-1);if(e.key==="ArrowRight")abrir(actual+1)});
+
+// Cuenta regresiva: reencuentro o próximo martes
+function reloj(){
+  const ahora=new Date();
+  let meta=new Date(CONFIG.reencuentro+"T00:00:00"), txt="para abrazarnos de verdad 🤍";
+  if(meta<=ahora){
+    meta=new Date(ahora); meta.setHours(0,0,0,0);
+    let d=(CONFIG.diaEncuentro-meta.getDay()+7)%7; if(d===0) d=7;
+    meta.setDate(meta.getDate()+d); txt="para nuestro próximo martes";
+  }
+  const ms=meta-ahora, dd=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60, s=Math.floor(ms/1e3)%60;
+  $("reloj").textContent=`${dd}d ${h}h ${m}m ${s}s`; $("relojTxt").textContent=txt;
+}
+reloj(); setInterval(reloj,1000);
+
+// Corazones flotando
+const sim=["♥","❤","💛","♡"];
+setInterval(()=>{
+  const c=document.createElement("span"); c.className="flota";
+  c.textContent=sim[Math.floor(Math.random()*sim.length)];
+  c.style.left=Math.random()*100+"vw"; c.style.fontSize=(14+Math.random()*22)+"px";
+  c.style.color=Math.random()<.5?"#e8a1a8":"#c9a227";
+  c.style.animationDuration=(7+Math.random()*6)+"s";
+  $("corazones").appendChild(c); setTimeout(()=>c.remove(),13000);
+},700);
+</script>
+</body>
+</html>
